@@ -37,7 +37,7 @@ defers command execution with `CallDeferred`).
 2. **Register the autoload** (Project Settings → Autoload), pointing directly
    at the script — there is no manager scene:
    ```
-   DevConsoleManager = "res://addons/DevConsoleKit/DevConsoleManager.cs"
+   DevConsoleManager = "*res://addons/DevConsoleKit/DevConsoleManager.cs"
    ```
    `DevConsoleManager` creates its own `CoreCommandHandler` child node in code
    the first time it runs; there's nothing to instance.
