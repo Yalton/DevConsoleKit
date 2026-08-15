@@ -1,6 +1,6 @@
 using Godot;
 
-namespace DevConsole;
+namespace DevConsoleKit;
 
 /// <summary>
 /// Minimal standalone logging shim for the Dev Console addon.

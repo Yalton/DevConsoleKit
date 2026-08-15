@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://addons/dev_console/DevConsoleUI.cs" id="1_devui"]
+[ext_resource type="Script" path="res://addons/DevConsoleKit/DevConsoleUI.cs" id="1_devui"]
 
 [node name="DevConsole" type="Control" node_paths=PackedStringArray("output_label", "input_field", "scroll_container")]
 layout_mode = 3

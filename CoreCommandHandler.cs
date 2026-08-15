@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace DevConsole;
+namespace DevConsoleKit;
 
 /// <summary>
 /// Handles core console commands like help, clear, exit, echo, list.

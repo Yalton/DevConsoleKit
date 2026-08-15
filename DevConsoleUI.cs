@@ -2,7 +2,7 @@ using Godot;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace DevConsole;
+namespace DevConsoleKit;
 
 /// <summary>
 /// Console UI: input field, scrollable output, command history.

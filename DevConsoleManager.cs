@@ -3,14 +3,14 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace DevConsole;
+namespace DevConsoleKit;
 
 /// <summary>
 /// Singleton that manages dev console commands and processing with permission and log system.
 ///
 /// Portable addon copy of the project's DevConsoleManager. Differences from the
 /// in-game version:
-///   - Lives in the DevConsole namespace so it never collides with a project's
+///   - Lives in the DevConsoleKit namespace so it never collides with a project's
 ///     own console types.
 ///   - Logs through the standalone Log shim instead of a project DebugLogger.
 ///   - Defers command execution via Callable.CallDeferred() instead of a
@@ -69,6 +69,16 @@ public partial class DevConsoleManager : Node
 		if (OS.HasFeature("editor") || OS.HasFeature("enable_console_dev"))
 		{
 			EnableConsoleAccess = true;
+		}
+
+		// Spawn our own CoreCommands child in code so this manager works as a
+		// script-only autoload (no .tscn required). The guard keeps this safe
+		// if a host project still instances a scene that already carries its
+		// own CoreCommands child.
+		if (GetNodeOrNull("CoreCommands") == null)
+		{
+			var core = new CoreCommandHandler { Name = "CoreCommands" };
+			AddChild(core);
 		}
 
 		Log.RegisterModule(MODULE_NAME, true);
