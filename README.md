@@ -30,6 +30,24 @@ defers command execution with `CallDeferred`).
 > `DevConsoleManager` itself has no such requirement — it's a plain script
 > autoload and carries no hardcoded install path.
 
+## Install
+
+The repository is private, so whoever installs it needs access to
+`repo.billbert.co`.
+
+As a submodule, if you want `git pull` to bring updates:
+
+```bash
+git submodule add git@repo.billbert.co:yalt/DevConsoleKit.git addons/DevConsoleKit
+```
+
+Or copy the folder into `res://addons/DevConsoleKit/`. There is no build step and no
+dependencies, so a plain copy works exactly as well and is easier to edit in
+place — which the porting caveats below assume you may want to.
+
+If you already committed the folder inline, `git rm -r --cached addons/DevConsoleKit`
+first; `git submodule add` refuses a path that is already in the index.
+
 ## Setup in a new project
 
 1. Drop this folder at `res://addons/DevConsoleKit/` (clone or copy).
@@ -110,21 +128,6 @@ deferred (end of frame), so touching the scene tree from a handler is safe.
 `DevConsole.tscn` hardcodes `res://addons/DevConsoleKit/` script paths, so the
 UI scene requires that exact install path. The console is gated on the editor
 or the `enable_console_dev` feature tag. Ships theme-free.
-
-## Shipping as a submodule
-
-To split this folder into its own repo and consume it as a submodule:
-
-```bash
-# from a copy of just the addons/DevConsoleKit contents
-git init && git add . && git commit -m "DevConsoleKit addon"
-git remote add origin <your-remote-url>
-git push -u origin main
-
-# in the consuming project
-git rm -r addons/DevConsoleKit          # if it was committed inline first
-git submodule add <your-remote-url> addons/DevConsoleKit
-```
 
 ## Notes / differences from a typical in-game version
 
