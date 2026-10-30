@@ -26,50 +26,46 @@ defers command execution with `CallDeferred`).
 
 > `DevConsole.tscn` (the UI scene) references scripts at
 > `res://addons/DevConsoleKit/...`, so the folder must live at exactly that
-> path in the consuming project (clone/copy it to `addons/DevConsoleKit/`).
+> path in the consuming project (the install command puts it there).
 > `DevConsoleManager` itself has no such requirement — it's a plain script
 > autoload and carries no hardcoded install path.
 
 ## Install
 
-The repository is private, so whoever installs it needs access to
-`repo.billbert.co`.
-
-As a submodule, if you want `git pull` to bring updates:
-
 ```bash
-git submodule add git@repo.billbert.co:yalt/DevConsoleKit.git addons/DevConsoleKit
+git submodule add -b stitchability git@repo.billbert.co:yalt/DevConsoleKit.git addons/DevConsoleKit
 ```
 
-Or copy the folder into `res://addons/DevConsoleKit/`. There is no build step and no
-dependencies, so a plain copy works exactly as well and is easier to edit in
-place — which the porting caveats below assume you may want to.
+## Wiring
 
-If you already committed the folder inline, `git rm -r --cached addons/DevConsoleKit`
-first; `git submodule add` refuses a path that is already in the index.
+Register the autoload in `project.godot`:
 
-## Setup in a new project
+```ini
+[autoload]
+DevConsoleManager="*res://addons/DevConsoleKit/DevConsoleManager.cs"
+```
 
-1. Drop this folder at `res://addons/DevConsoleKit/` (clone or copy).
+Then use it:
 
-2. **Register the autoload** (Project Settings → Autoload), pointing directly
-   at the script — there is no manager scene:
-   ```
-   DevConsoleManager = "*res://addons/DevConsoleKit/DevConsoleManager.cs"
-   ```
-   `DevConsoleManager` creates its own `CoreCommandHandler` child node in code
-   the first time it runs; there's nothing to instance.
+```csharp
+using DevConsoleKit;
 
-3. **Add the UI** — instance `res://addons/DevConsoleKit/DevConsole.tscn` under
-   a `CanvasLayer` in your UI so it draws on top. (It ships theme-free and uses
-   the default Godot theme; restyle it however you like.) It is not autoloaded
-   — add it wherever your UI scene lives.
+public override void _Ready()
+{
+    // autoload prints "[DevConsoleKit] live" when it starts
+    GD.Print(DevConsoleManager.Instance.HasCommand("help"));   // true
+}
+```
 
-4. **Add an input action** named `toggle_dev_console` (Project Settings → Input
-   Map) — bind it to the backtick `` ` `` key or whatever you prefer.
+Running the game prints `[DevConsoleKit] live` once.
 
-That's it. In the editor (or an export with the `enable_console_dev` feature
-tag), press the toggle key and type `help`.
+Also add an input action named `toggle_dev_console` (Project Settings → Input
+Map, e.g. the backtick key) and instance
+`res://addons/DevConsoleKit/DevConsole.tscn` under a `CanvasLayer` in your main
+scene so the console UI draws on top. `DevConsoleManager` creates its own
+`CoreCommandHandler` child in code; there is nothing else to instance.
+In the editor (or an export with the `enable_console_dev` feature tag), press the
+toggle key and type `help`.
 
 ## Enabling / security
 

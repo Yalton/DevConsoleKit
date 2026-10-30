@@ -19,6 +19,7 @@ namespace DevConsoleKit;
 /// </summary>
 public partial class DevConsoleManager : Node
 {
+	private static bool _liveMarkerPrinted;
 	private const string MODULE_NAME = "DevConsoleManager";
 
 	// Singleton instance
@@ -61,6 +62,11 @@ public partial class DevConsoleManager : Node
 
 	public override void _Ready()
 	{
+		if (!_liveMarkerPrinted)
+		{
+			_liveMarkerPrinted = true;
+			GD.Print("[DevConsoleKit] live");
+		}
 		_instance = this;
 
 		// Enable console only when running from the Godot editor or when the
