@@ -14,7 +14,7 @@ entry:
   - "DevConsoleManager.Instance"
   - "BaseCommandHandler.RegisterCommands"
   - "DevConsole.tscn"
-liveness: "prints [DevConsoleKit] live at startup"
+liveness: "[DevConsoleKit] live"
 docs: README.md
 example: README.md#wiring
 test: "godot --headless --path ../DevConsoleKit.demo -- --smoke"

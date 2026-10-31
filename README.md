@@ -48,12 +48,16 @@ DevConsoleManager="*res://addons/DevConsoleKit/DevConsoleManager.cs"
 Then use it:
 
 ```csharp
+using Godot;
 using DevConsoleKit;
 
-public override void _Ready()
+public partial class Main : Node
 {
-    // autoload prints "[DevConsoleKit] live" when it starts
-    GD.Print(DevConsoleManager.Instance.HasCommand("help"));   // true
+    public override void _Ready()
+    {
+        // autoload prints "[DevConsoleKit] live" when it starts
+        GD.Print(DevConsoleManager.Instance.HasCommand("help"));   // true
+    }
 }
 ```
 
