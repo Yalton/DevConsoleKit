@@ -8,7 +8,6 @@ replaces:
 install: "git submodule add -b stitchability git@repo.billbert.co:yalt/DevConsoleKit.git addons/DevConsoleKit"
 setup:
   - "project.godot [autoload]: DevConsoleManager=\"*res://addons/DevConsoleKit/DevConsoleManager.cs\""
-  - "add an input action named toggle_dev_console to project.godot"
   - "instance addons/DevConsoleKit/DevConsole.tscn under a CanvasLayer in the main scene"
 entry:
   - "DevConsoleManager.Instance"

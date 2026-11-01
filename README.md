@@ -63,10 +63,12 @@ public partial class Main : Node
 
 Running the game prints `[DevConsoleKit] live` once.
 
-Also add an input action named `toggle_dev_console` (Project Settings → Input
-Map, e.g. the backtick key) and instance
-`res://addons/DevConsoleKit/DevConsole.tscn` under a `CanvasLayer` in your main
-scene so the console UI draws on top. `DevConsoleManager` creates its own
+Instance `res://addons/DevConsoleKit/DevConsole.tscn` under a `CanvasLayer` in
+your main scene so the console UI draws on top. The toggle input action
+`toggle_dev_console` defaults to the backtick key; the manager registers it when
+your project does not define it. To use another key, define an action named
+`toggle_dev_console` in `project.godot` (Project Settings → Input Map); yours
+wins. `DevConsoleManager` creates its own
 `CoreCommandHandler` child in code; there is nothing else to instance.
 In the editor (or an export with the `enable_console_dev` feature tag), press the
 toggle key and type `help`.

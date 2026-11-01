@@ -69,6 +69,13 @@ public partial class DevConsoleManager : Node
 		}
 		_instance = this;
 
+		// Default toggle key (backtick) unless the project already defines the action.
+		if (!InputMap.HasAction("toggle_dev_console"))
+		{
+			InputMap.AddAction("toggle_dev_console");
+			InputMap.ActionAddEvent("toggle_dev_console", new InputEventKey { PhysicalKeycode = Key.Quoteleft });
+		}
+
 		// Enable console only when running from the Godot editor or when the
 		// export preset explicitly opts in via the "enable_console_dev" feature tag.
 		// Public / production exports default to disabled.
