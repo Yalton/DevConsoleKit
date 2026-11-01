@@ -90,8 +90,7 @@ if they need to.
 
 ## Adding your own commands
 
-Subclass `BaseCommandHandler`, override `RegisterCommands()`, and add it as a
-child node of the `DevConsoleManager` autoload:
+Subclass `BaseCommandHandler` and override `RegisterCommands()`:
 
 ```csharp
 using Godot;
@@ -118,6 +117,16 @@ public partial class MyGameCommands : BaseCommandHandler
     }
 }
 ```
+
+Attach it with this line, from your main scene's `_Ready()`:
+
+```csharp
+DevConsoleManager.Instance.CallDeferred(Node.MethodName.AddChild, new MyGameCommands());
+```
+
+The handler must be a child of the `DevConsoleManager` autoload (the base class
+does `GetParent<DevConsoleManager>()`). Do not declare handlers in a `.tscn` or
+parent them anywhere else.
 
 The base class gives you `Output/OutputSystem/OutputError/OutputWarning`,
 `TryParseInt/Float/Bool`, `ValidateArgCount`, and `FormatTable`. Commands run
