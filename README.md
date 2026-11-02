@@ -33,7 +33,7 @@ defers command execution with `CallDeferred`).
 ## Install
 
 ```bash
-git submodule add -b stitchability git@repo.billbert.co:yalt/DevConsoleKit.git addons/DevConsoleKit
+git submodule add git@repo.billbert.co:artifactory/DevConsoleKit.git addons/DevConsoleKit
 ```
 
 ## Wiring

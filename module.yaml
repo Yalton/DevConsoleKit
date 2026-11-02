@@ -5,7 +5,7 @@ summary: "In-game developer console with a command dispatcher, history and built
 replaces:
   - "a debug console UI with typed commands"
   - "a command registry and dispatcher for cheats and debug actions"
-install: "git submodule add -b stitchability git@repo.billbert.co:yalt/DevConsoleKit.git addons/DevConsoleKit"
+install: "git submodule add git@repo.billbert.co:artifactory/DevConsoleKit.git addons/DevConsoleKit"
 setup:
   - "project.godot [autoload]: DevConsoleManager=\"*res://addons/DevConsoleKit/DevConsoleManager.cs\""
   - "instance addons/DevConsoleKit/DevConsole.tscn under a CanvasLayer in the main scene"
